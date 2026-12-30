@@ -219,7 +219,17 @@ export class SrdStore {
   }
 
   getLicense(): string {
-    return this.bundle.licenseMarkdown;
+    return [
+      this.bundle.licenseMarkdown,
+      "",
+      "## Attribution",
+      "",
+      this.bundle.attribution,
+      "",
+      "## Trademarks",
+      "",
+      "Basic Roleplaying is the trademark of Chaosium Inc. Chaosium Inc. and the Chaosium logo are registered trademarks of Chaosium Inc."
+    ].join("\n");
   }
 
   getHealthInfo(): HealthInfo {

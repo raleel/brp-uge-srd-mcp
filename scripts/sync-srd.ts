@@ -42,11 +42,14 @@ async function fetchHeadCommitSha(): Promise<string> {
   return data.sha;
 }
 
-function normalizeLicense(text: string): string {
+function normalizeLogoUrls(text: string): string {
   return text
     .replace(/\r\n/g, "\n")
-    .replace(/\(_media\/BRP-UGE-Logo\.png\)/g, "(https://brpugesrd.xyz/_media/BRP-UGE-Logo.png)")
-    .trim();
+    .replace(/\((?:\.\.\/)*_media\/BRP-UGE-Logo\.png\)/g, "(https://brpugesrd.xyz/_media/BRP-UGE-Logo.png)");
+}
+
+function normalizeLicense(text: string): string {
+  return normalizeLogoUrls(text).trim();
 }
 
 async function main(): Promise<void> {
@@ -83,7 +86,7 @@ async function main(): Promise<void> {
   const sections: SectionRecord[] = [];
 
   for (const entry of entries) {
-    const markdown = await fetchText(`${rawBase}/rules/en/${entry.filename}`);
+    const markdown = normalizeLogoUrls(await fetchText(`${rawBase}/rules/en/${entry.filename}`));
     const parsed = parseChapterMarkdown(entry, markdown, SYSTEM_ID);
     chapters.push(parsed.chapter);
     sections.push(...parsed.sections);

@@ -40,7 +40,10 @@ describe("parseChapterMarkdown", () => {
       "Intro text.",
       "",
       "## 6\\.1 \\- Phases",
-      "Details."
+      "Details.",
+      "",
+      "### Fatigue Points (Max \\= STR \\+ CON)",
+      "Formula."
     ].join("\n");
 
     const { sections } = parseChapterMarkdown(
@@ -49,7 +52,11 @@ describe("parseChapterMarkdown", () => {
       "brp-uge"
     );
 
-    expect(sections.map((s) => s.title)).toEqual(["6. Combat", "6.1 - Phases"]);
+    expect(sections.map((s) => s.title)).toEqual([
+      "6. Combat",
+      "6.1 - Phases",
+      "Fatigue Points (Max = STR + CON)"
+    ]);
   });
 
   it("ignores # lines inside fenced code blocks", () => {

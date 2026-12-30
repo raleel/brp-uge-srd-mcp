@@ -68,7 +68,7 @@ function buildSourceUrl(filename: string, headingTitle?: string): string {
 function cleanHeadingTitle(raw: string): string {
   return raw
     .replace(/\s+#+\s*$/, "")
-    .replace(/\\([.\-_*()[\]#])/g, "$1")
+    .replace(/\\([!"#$%&'()*+,\-./:;<=>?@[\\\]^_`{|}~])/g, "$1")
     .trim();
 }
 

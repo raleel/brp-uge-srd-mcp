@@ -41,13 +41,14 @@ describe("SrdStore", () => {
     expect(result!.remainingChildIds.length).toBeGreaterThan(0);
   });
 
-  it("getLicense includes Chaosium ORC Notice and absolute logo URL", () => {
+  it("getLicense includes Chaosium ORC Notice, attribution, trademarks, and absolute logo URL", () => {
     const store = createDefaultSrdStore();
     const license = store.getLicense();
 
     expect(license).toContain("ORC Notice");
     expect(license).toContain("TX 9-307-067");
-    expect(license).toContain("Chaosium");
+    expect(license).toContain("Jason Durall and Steve Perrin");
+    expect(license).toContain("Basic Roleplaying is the trademark of Chaosium Inc.");
     expect(license).toContain("https://brpugesrd.xyz/_media/BRP-UGE-Logo.png");
     expect(license).not.toContain("(_media/BRP-UGE-Logo.png)");
   });

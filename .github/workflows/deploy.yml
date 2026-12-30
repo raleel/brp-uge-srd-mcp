@@ -42,13 +42,18 @@ jobs:
       - name: Check for generated SRD changes
         id: changes
         run: |
-          if git diff --quiet -- src/generated/; then
+          if [ -z "$(git status --porcelain -- src/generated/)" ]; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
             echo "changed=true" >> "$GITHUB_OUTPUT"
             COMMIT=$(node -e "console.log(require('./src/generated/srd-bundle.json').sourceCommit.slice(0, 7))")
             echo "commit=$COMMIT" >> "$GITHUB_OUTPUT"
           fi
+      - name: Validate synced bundle
+        if: steps.changes.outputs.changed == 'true'
+        run: |
+          npm run typecheck
+          npm test
       - name: Open sync pull request
         if: steps.changes.outputs.changed == 'true'
         env:
@@ -57,7 +62,7 @@ jobs:
           BRANCH="sync/srd-${{ steps.changes.outputs.commit }}"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git fetch origin "$BRANCH" || true
+          git fetch origin "+refs/heads/$BRANCH:refs/remotes/origin/$BRANCH" || true
           git checkout -B "$BRANCH"
           git add src/generated/
           git commit -m "chore(srd): sync brpugesrd @ ${{ steps.changes.outputs.commit }}"
