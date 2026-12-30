@@ -68,6 +68,14 @@ npm test           # Vitest unit, MCP protocol, and HTTP tests
 npm run dev        # Run locally with Wrangler
 ```
 
+## Deployment & CI/CD
+
+Deployments to `https://mcp.brpugesrd.xyz` are handled directly by **Cloudflare Workers Builds** on push to `main` (no `CLOUDFLARE_API_TOKEN` secret required in GitHub Actions).
+
+`.github/workflows/deploy.yml`:
+- **`test`**: runs `npm run typecheck` and `npm test` on PRs and pushes to `main`.
+- **`sync`**: runs weekly (and via `workflow_dispatch`), executes `npm run sync`, validates the bundle, and opens a pull request **only** if `src/generated/` changed.
+
 ## Security Note on Public CORS / Origin Handling
 
 Because this server is strictly public, unauthenticated, and read-only, `src/index.ts` configures `allowedOriginHostnames: "*"` and permissive CORS headers (including `Mcp-Method` and `Mcp-Name`) so browser VTTs and web MCP clients can connect from any origin. **If authentication, user state, or write tools are ever added, restrict `allowedOriginHostnames` to explicit trusted hostnames and tighten CORS accordingly.**
