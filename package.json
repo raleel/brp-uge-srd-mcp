@@ -1,0 +1,26 @@
+{
+  "name": "brp-uge-srd-mcp",
+  "version": "1.0.0",
+  "description": "Unofficial remote MCP server for the Basic Roleplaying: Universal Game Engine (BRP UGE) SRD (English) on Cloudflare Workers",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "sync": "tsx scripts/sync-srd.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.6.0",
+    "agents": "^0.38.1",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261227.1",
+    "tsx": "^4.19.0",
+    "typescript": "^5.8.0",
+    "vitest": "^3.2.0",
+    "wrangler": "^4.177.0"
+  }
+}
